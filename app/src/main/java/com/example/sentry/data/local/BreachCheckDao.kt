@@ -18,6 +18,9 @@ interface BreachCheckDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: BreachCheckEntity)
 
+    @Query("DELETE FROM breach_checks WHERE email = :email")
+    suspend fun deleteByEmail(email: String)
+
     @Query("DELETE FROM breach_checks")
     suspend fun clear()
 }

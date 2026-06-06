@@ -11,9 +11,10 @@ import com.example.sentry.data.local.BreachCheckEntity
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class HistoryViewModel(
-    repository: BreachRepository
+    private val repository: BreachRepository
 ) : ViewModel() {
 
     val entries: StateFlow<List<BreachCheckEntity>> = repository.observeHistory()
@@ -22,6 +23,14 @@ class HistoryViewModel(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = emptyList()
         )
+
+    fun delete(email: String) {
+        viewModelScope.launch { repository.delete(email) }
+    }
+
+    fun clearAll() {
+        viewModelScope.launch { repository.clearHistory() }
+    }
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {

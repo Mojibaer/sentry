@@ -17,6 +17,10 @@ class BreachRepository(
 
     suspend fun findCached(email: String): BreachCheckEntity? = dao.findByEmail(email)
 
+    suspend fun delete(email: String) = dao.deleteByEmail(email)
+
+    suspend fun clearHistory() = dao.clear()
+
     suspend fun checkEmail(email: String): BreachResult {
         return try {
             val response = api.checkEmail(email)
